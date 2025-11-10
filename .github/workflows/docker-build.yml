@@ -7,7 +7,7 @@ on:
     branches: [ main, master ]
 
 env:
-  ALIYUN_REGISTRY: registry.cn-hangzhou.aliyuncs.com
+  ALIYUN_REGISTRY: crpi-nfmehxqugn98fy3j.cn-shanghai.personal.cr.aliyuncs.com
   ALIYUN_NAMESPACE: zhoumi  # 替换为你的阿里云镜像仓库命名空间
 
 jobs:
