@@ -1,0 +1,83 @@
+version: '3.8'
+
+services:
+  # 后端服务
+  backend:
+    build:
+      context: ./backend
+      dockerfile: Dockerfile
+    container_name: travel-planner-backend
+    ports:
+      - "8000:8000"
+    environment:
+      - DATABASE_URL=sqlite:///travel_planner.db
+      - JWT_SECRET_KEY=your-development-secret-key-change-in-production
+      - AMAP_API_KEY=${AMAP_API_KEY:-}
+      - DEEPSEEK_API_KEY=${DEEPSEEK_API_KEY:-}
+      - QWEN_API_KEY=${QWEN_API_KEY:-}
+    volumes:
+      - backend_data:/app/uploads
+      - ./backend/travel_planner.db:/app/travel_planner.db
+    restart: unless-stopped
+    healthcheck:
+      test: ["CMD", "python", "-c", "import requests; requests.get('http://localhost:8000/')"]
+      interval: 30s
+      timeout: 10s
+      retries: 3
+      start_period: 30s
+
+  # 前端服务
+  frontend:
+    build:
+      context: ./frontend
+      dockerfile: Dockerfile
+    container_name: travel-planner-frontend
+    ports:
+      - "80:80"
+    depends_on:
+      - backend
+    restart: unless-stopped
+    healthcheck:
+      test: ["CMD", "wget", "--no-verbose", "--tries=1", "--spider", "http://localhost/"]
+      interval: 30s
+      timeout: 3s
+      retries: 3
+      start_period: 30s
+
+  # 组合服务（前后端一体）
+  combined:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    container_name: travel-planner-combined
+    ports:
+      - "8080:80"     # 前端端口
+      - "8001:8000"   # 后端端口
+    environment:
+      - DATABASE_URL=sqlite:///app/backend/travel_planner.db
+      - JWT_SECRET_KEY=your-development-secret-key-change-in-production
+      - AMAP_API_KEY=${AMAP_API_KEY:-}
+      - DEEPSEEK_API_KEY=${DEEPSEEK_API_KEY:-}
+      - QWEN_API_KEY=${QWEN_API_KEY:-}
+    volumes:
+      - combined_data:/app/backend/uploads
+      - ./backend/travel_planner.db:/app/backend/travel_planner.db
+    restart: unless-stopped
+    profiles:
+      - combined
+    healthcheck:
+      test: ["CMD", "wget", "--no-verbose", "--tries=1", "--spider", "http://localhost/"]
+      interval: 30s
+      timeout: 3s
+      retries: 3
+      start_period: 30s
+
+volumes:
+  backend_data:
+    driver: local
+  combined_data:
+    driver: local
+
+networks:
+  default:
+    driver: bridge
