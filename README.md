@@ -6,6 +6,14 @@
 > 本仓库是从 https://github.com/zm249/photo-watermaker/tree/master/hw03-new 文件夹迁移而来
 > 因此，commit 记录全部保留在原来链接的位置
 > 本仓库用于触发 Github Actions 自动构建和部署
+>
+> 阿里云镜像仓库的地址
+> crpi-nfmehxqugn98fy3j.cn-shanghai.personal.cr.aliyuncs.com/zhoumi/travel-planner-frontend
+> crpi-nfmehxqugn98fy3j.cn-shanghai.personal.cr.aliyuncs.com/zhoumi/travel-planner-backend
+> crpi-nfmehxqugn98fy3j.cn-shanghai.personal.cr.aliyuncs.com/zhoumi/travel-planner
+>
+
+![1762778269114](image/README/1762778269114.png)
 
 ## ✨ 核心功能
 
