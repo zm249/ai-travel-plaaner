@@ -2,6 +2,11 @@
 
 一个基于 Vue.js + FastAPI 的全栈旅游规划应用，集成高德地图 API 和大语言模型，为用户提供智能行程规划和费用管理功能。
 
+> Important:
+> 本仓库是从 https://github.com/zm249/photo-watermaker/tree/master/hw03-new 文件夹迁移而来
+> 因此，commit 记录全部保留在原来链接的位置
+> 本仓库用于触发 Github Actions 自动构建和部署
+
 ## ✨ 核心功能
 
 - 🗺️ **智能地图集成**: 基于高德地图的地理位置服务和路径规划
